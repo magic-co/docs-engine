@@ -29,7 +29,6 @@ The engine reads "nothing else at the top of `docs/`" like this: each page is in
 | `diagrams` | error | Each diagram block parses, has a known type, passes the schema of its type and passes the check of its type. |
 | `figures` | error | Each figure module exists and runs. Each figure shows each node label of its source flow. A file source exists. See [the figure](../diagrams/figure.md#the-source). |
 | `generated` | error | Each generated page has a correct mark and a hash that matches. |
-| `glossary` | warning | A capitalized term that shows in two or more places is in `GLOSSARY.md`. |
 
 ### code-paths
 
@@ -54,7 +53,3 @@ A generated page starts with this line:
 ```
 
 The hash covers all of the file after that line. Use `writeGeneratedPage(path, source, body)` from the package to write a generated page. Do not edit a generated page by hand. Change its source and write it again.
-
-### glossary
-
-The rule finds capitalized words in the middle of a sentence. It does not look in headings, links or code. A term is defined when it is a `##` heading or a bold term in `GLOSSARY.md`. The rule only warns, because a name such as a product name can look like a term.

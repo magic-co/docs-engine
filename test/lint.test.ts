@@ -199,21 +199,6 @@ describe("lint", () => {
       { rule: "generated", severity: "error", file: "docs/orders/log.md", line: 1 },
     ]);
   });
-
-  it("glossary: warns about a repeated term that the glossary does not define", () => {
-    const found = findings({
-      "docs/guides/cupping.md": "# Taste\n\nWe sell Cold Brew in the shop.\n",
-      "docs/guides/brewing.md": "# Brew\n\nAsk for Cold Brew at the bar. Use a Roast batch. The Green beans wait.\n",
-    });
-    expect(found).toEqual([{ rule: "glossary", severity: "warning", file: "docs/guides/brewing.md", line: 3 }]);
-    expect(hasErrors(lint(loadSite(repo({ "docs/guides/cupping.md": "# Taste\n\nWe sell Cold Brew. Then Cold Brew.\n" }))))).toBe(false);
-  });
-
-  it("glossary: gives the line of a term that starts a continued line", () => {
-    expect(findings({ "docs/guides/cupping.md": "# Taste\n\nWe sell\nCold Brew and\nthen Cold Brew.\n" })).toEqual([
-      { rule: "glossary", severity: "warning", file: "docs/guides/cupping.md", line: 4 },
-    ]);
-  });
 });
 
 describe("looksLikePath", () => {
